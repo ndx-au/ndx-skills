@@ -56,3 +56,29 @@ Install Chromium / browser-use only after you agree; details are in the skill’
 | **clickops** | Walk the live app (Playwright or browser-use) and record failed or blocked steps the plan called done. Written by the parent agent from the walk, not by a separate critic task. |
 
 Five code-review lenses run in parallel with the live walk. The judge merges overlapping findings the same way gauntlet does.
+
+---
+
+## Drupal skills (`dp-*`)
+
+Drupal 11-oriented skills for custom modules and admin UX. Prefixes:
+
+| Prefix | Use when |
+|--------|----------|
+| `dp-` | Foundations that apply regardless of admin theme |
+| `dp-gin-` | Admin UX when **Gin + core Navigation** are enabled |
+| `dp-adm-` | Classic admin Toolbar / `system.admin_*` menu tree |
+
+**Chain.** Scaffold with `dp-module-basics` → routes/forms with `dp-routing-forms` → entities with `dp-content-entity` / config with `dp-config-sync`. If the site uses Gin Navigation and you need a sidebar entry, also read `dp-gin-admin-ui` (and usually dual-write via `dp-adm-menu`).
+
+| Skill | Role |
+|-------|------|
+| [dp-module-basics](.cursor/skills/dp-module-basics) | Custom module skeleton, enable, cache rebuild |
+| [dp-routing-forms](.cursor/skills/dp-routing-forms) | Routing, Form API, permissions |
+| [dp-config-sync](.cursor/skills/dp-config-sync) | Config sync vs state vs settings overrides |
+| [dp-content-entity](.cursor/skills/dp-content-entity) | Custom content entities (D11 attributes) |
+| [dp-gin-admin-ui](.cursor/skills/dp-gin-admin-ui) | Gin + Navigation sidebar, libraries, admin CSS |
+| [dp-adm-menu](.cursor/skills/dp-adm-menu) | Classic admin menu parents / Toolbar |
+
+**Deferred (not written yet):** `dp-gin-top-bar`, `dp-mail-transport`, `dp-hooks-events`, `dp-migrate`, `dp-tests-kernel`.
+
