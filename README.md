@@ -1,26 +1,44 @@
 # ndx-skills
 
-Cursor Agent skills for **after** a plan has been implemented. They do not write the plan or take over CreatePlan. You plan and ship as usual; these skills review what actually landed and write a leftover task list you can feed back into Cursor.
+Agent skills for reviewing completed implementation work in Cursor or Codex. These skills compare what shipped with a plan or stated requirements and produce a leftover task list.
 
-The idea is to work WITH your cursor harness, not against it.
+Use your normal planning and implementation workflow, then run a review skill when the result needs a deeper check.
 
-Each skill is a folder under [`.cursor/skills/`](.cursor/skills/) (`SKILL.md` plus scripts). Clone this repo into a project, copy a folder into the project’s `.cursor/skills/`, or symlink one into `~/.cursor/skills/` for every repo on the machine.
+The `ndx-` skill sources live in [`skills/`](skills/) (`SKILL.md` plus scripts). Cursor keeps symlinks under [`.cursor/skills/`](.cursor/skills/); Codex can link the source folders into its user skill directory. The Drupal `dp-*` skills remain under `.cursor/skills/`.
 
-Private NDX skills (flavored STE, desktop overlay) live in [`ndx-au/agent-skills`](https://github.com/ndx-au/agent-skills).
+Private NDX skills (flavored STE, desktop overlay) live in [`ndx-au/ndx-skills-private`](https://github.com/ndx-au/ndx-skills-private).
+
+### Codex user install
+
+Link this repo's `ndx-` source folders into the Codex user profile. Existing Codex skills are left alone. Start a new Codex chat after installing so skill discovery refreshes.
+
+```bash
+REPO="$HOME/code/ndx-skills"
+DEST="${CODEX_HOME:-$HOME/.codex}/skills"
+mkdir -p "$DEST"
+for d in "$REPO"/skills/ndx-*; do
+  target="$DEST/$(basename "$d")"
+  if [ ! -e "$target" ] && [ ! -L "$target" ]; then
+    ln -s "$d" "$target"
+  fi
+done
+```
+
+Install the private repository's skills separately from its trusted checkout; do not copy them into this public repository.
 
 ---
 
-## [ndx-gauntlet](.cursor/skills/ndx-gauntlet)
+## [ndx-gauntlet](skills/ndx-gauntlet)
 
-**Why use it.** A single agent pass is good at looking finished. It is weaker at noticing the hazard that sits just outside the happy path: an authorization hole, a crash that leaves half a write, a test that cannot fail. Gauntlet runs five complementary critics **in parallel** against the original plan plus the diff, then merges overlapping findings into one leftover plan.
+**Why use it.** Gauntlet reviews completed work through five complementary lenses and merges overlapping findings into one leftover plan. It uses agent delegation when available.
 
-**When.** After the plan runner has marked work done — or whenever you want to know how execution fell short of a `.plan.md`. Say `gauntlet`, `review the last plan`, or `harden after implementation`.
+**When.** After implementation, when you want to know how work fell short of a plan or stated requirements. Say `gauntlet`, `review the last plan`, or `harden after implementation`.
 
 **What you get.** `.gauntlet/outbox/superplan.md` (actionable leftovers) and a `ship` / `revise` verdict. Up to three after-passes if you implement the leftovers and run it again.
 
 ### Lenses
 
-The gauntlet agent (the Judge) will spawn `critic` sub-agents, each of which use a different lens for what they are looking to critique. 
+The review uses these lenses. When delegation is available, separate agents can run them concurrently.
 
 | Lens | Goal |
 |------|------|
@@ -34,7 +52,7 @@ The judge merges the same location+bug from multiple lenses into one leftover ta
 
 ---
 
-## [ndx-ui-clickthrough](.cursor/skills/ndx-ui-clickthrough)
+## [ndx-ui-clickthrough](skills/ndx-ui-clickthrough)
 
 **Why use it.** Gauntlet reads the diff. It does not click the screen. If the plan shipped pages, buttons, forms, or nav, you still need to know whether those controls work live — and whether accessibility, empty/error states, and the UI contract match what the plan promised. Clickthrough walks the confirmed origin with Playwright (or browser-use), reviews the UI with five quality lenses, and records click-ops evidence from the live session.
 
@@ -42,7 +60,7 @@ The judge merges the same location+bug from multiple lenses into one leftover ta
 
 **What you get.** `.clickthrough/outbox/superplan.md` plus a UI-contract draft (`ui-contract.md`). It will not overwrite a product contract under `docs/`. Prefer Playwright when the surface touches tokens or PII; it will not fall back to browser-use in that case.
 
-Install Chromium / browser-use only after you agree; details are in the skill’s [reference.md](.cursor/skills/ndx-ui-clickthrough/reference.md).
+Tool setup details are in the skill's [reference.md](skills/ndx-ui-clickthrough/reference.md).
 
 ### Lenses
 
@@ -55,7 +73,7 @@ Install Chromium / browser-use only after you agree; details are in the skill’
 | **security** | Look at the UI surface: client-side authorization theatre, XSS, secrets in the DOM, CSRF-ish clicks, open redirects. |
 | **clickops** | Walk the live app (Playwright or browser-use) and record failed or blocked steps the plan called done. Written by the parent agent from the walk, not by a separate critic task. |
 
-Five code-review lenses run in parallel with the live walk. The judge merges overlapping findings the same way gauntlet does.
+Five code-review lenses run alongside the live walk when concurrency is available. The judge merges overlapping findings the same way gauntlet does.
 
 ---
 

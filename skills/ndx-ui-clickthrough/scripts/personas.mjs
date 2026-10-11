@@ -33,7 +33,7 @@ export const PERSONAS = [
   },
 ]
 
-/** Code-review Task subagents. Parent writes clickops.json — do not spawn a Task for it. */
+/** Code-review lenses. The parent writes clickops.json separately. */
 export const TASK_PERSONAS = PERSONAS.filter((p) => p.id !== 'clickops')
 
 function findingSchema(ids) {
