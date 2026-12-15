@@ -1,0 +1,3 @@
+interface:
+  display_name: "NDX Antigravity CLI Context"
+  short_description: "Read local agy conversations to pick up prior work"

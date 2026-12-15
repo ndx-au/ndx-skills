@@ -1,6 +1,6 @@
 # ndx-skills
 
-Agent skills for reviewing completed implementation work in Cursor or Codex. These skills compare what shipped with a plan or stated requirements and produce a leftover task list.
+Agent skills for reviewing implementation work and recovering context from Antigravity CLI conversations.
 
 Use your normal planning and implementation workflow, then run a review skill when the result needs a deeper check.
 
@@ -27,6 +27,10 @@ done
 Install the private repository's skills separately from its trusted checkout; do not copy them into this public repository.
 
 ---
+
+## [ndx-steal-context-agy](skills/ndx-steal-context-agy)
+
+Read a local Antigravity CLI conversation from any harness with shell access and Python 3. Run `python3 skills/ndx-steal-context-agy/scripts/history.py list` and then replace `list` with `read ID`.
 
 ## [ndx-gauntlet](skills/ndx-gauntlet)
 
