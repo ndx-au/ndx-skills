@@ -1,0 +1,4 @@
+interface:
+  display_name: "xqc"
+  short_description: "Push past the first working result and prove the gain"
+  default_prompt: "Use $xqc on the current task. Find the biggest gap, challenge the obvious fix, implement the strongest result, and show me the difference."

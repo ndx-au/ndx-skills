@@ -1,22 +1,22 @@
 # ndx-skills
 
-Agent skills for reviewing implementation work and recovering context from Antigravity CLI conversations.
+Agent skills for improving projects, reviewing implementation work and recovering context from Antigravity CLI conversations.
 
 Use your normal planning and implementation workflow, then run a review skill when the result needs a deeper check.
 
-The `ndx-` skill sources live in [`skills/`](skills/) (`SKILL.md` plus scripts). Cursor keeps symlinks under [`.cursor/skills/`](.cursor/skills/); Codex can link the source folders into its user skill directory. The Drupal `dp-*` skills remain under `.cursor/skills/`.
+The `ndx-*` and `xqc` skill sources live in [`skills/`](skills/) (`SKILL.md` plus scripts). Cursor keeps symlinks under [`.cursor/skills/`](.cursor/skills/); Codex can link the source folders into its user skill directory. The Drupal `dp-*` skills remain under `.cursor/skills/`.
 
 Private NDX skills (flavored STE, desktop overlay) live in [`ndx-au/ndx-skills-private`](https://github.com/ndx-au/ndx-skills-private).
 
 ### Codex user install
 
-Link this repo's `ndx-` source folders into the Codex user profile. Existing Codex skills are left alone. Start a new Codex chat after installing so skill discovery refreshes.
+Link this repo's `ndx-*` and `xqc` source folders into the Codex user profile. Existing Codex skills are left alone. Start a new Codex chat after installing so skill discovery refreshes.
 
 ```bash
 REPO="$HOME/code/ndx-skills"
 DEST="${CODEX_HOME:-$HOME/.codex}/skills"
 mkdir -p "$DEST"
-for d in "$REPO"/skills/ndx-*; do
+for d in "$REPO"/skills/ndx-* "$REPO"/skills/xqc; do
   target="$DEST/$(basename "$d")"
   if [ ! -e "$target" ] && [ ! -L "$target" ]; then
     ln -s "$d" "$target"
@@ -27,6 +27,14 @@ done
 Install the private repository's skills separately from its trusted checkout; do not copy them into this public repository.
 
 ---
+
+## [xqc](skills/xqc)
+
+Use `$xqc` to push an existing task past the first working version. The agent tries the current workflow, challenges the obvious fix, and checks the result against a realistic edge case.
+
+Try `$xqc Make CSV import errors clear enough to fix the file on the first try.`
+
+See the [field notes](skills/xqc/references/field-notes.md) for examples and sources.
 
 ## [ndx-steal-context-agy](skills/ndx-steal-context-agy)
 
