@@ -1,0 +1,4 @@
+interface:
+  display_name: "ndx-general-qa"
+  short_description: "Heuristic whole-project QA audit for non-normalized repos"
+  default_prompt: "Use $ndx-general-qa on this repository. Reconstruct project mission and trajectory from docs, code, git history, and .progress/, run independent verification and adverse checks, write docs/qa-report.md, and report findings before making any code changes."

@@ -40,6 +40,16 @@ See the [field notes](skills/xqc/references/field-notes.md) for examples and sou
 
 Read a local Antigravity CLI conversation from any harness with shell access and Python 3. Run `python3 skills/ndx-steal-context-agy/scripts/history.py list` and then replace `list` with `read ID`.
 
+## [ndx-general-qa](skills/ndx-general-qa)
+
+**Why use it.** Runs a heuristic whole-project quality audit on repositories that are not normalized to `ndx-dev-template` (such as public open-source repos, standalone libraries, or legacy codebases). Reconstructs mission, supported contracts, and trajectory from `README.md`, `docs/`, code, `git log`, hosted CI, and `.progress/` entries, then runs independent verification and adverse probes.
+
+**When.** Before a release, milestone cut, or handoff when you want whole-project QA without requiring `full-auto-exit.md`, `ROADMAP.state.json`, or normalized workslice issues.
+
+**What you get.** `docs/qa-report.md` (with evidence-graded findings, reproducers, and a verdict) plus a `.progress/general/G######.qa-audit.md` log when `.progress/` already exists. Stops before editing source code, issues, or roadmaps.
+
+---
+
 ## [ndx-gauntlet](skills/ndx-gauntlet)
 
 **Why use it.** Gauntlet reviews completed work through five complementary lenses and merges overlapping findings into one leftover plan. It uses agent delegation when available.
