@@ -36,6 +36,12 @@ Try `$xqc Make CSV import errors clear enough to fix the file on the first try.`
 
 See the [field notes](skills/xqc/references/field-notes.md) for examples and sources.
 
+## [ndx-astra-chat](skills/ndx-astra-chat)
+
+**Why use it.** Chat or hold multi-round discussions with the Astra LLM through the Codex CLI (`codex exec` / `codex exec resume`), defaulting to `--effort low` and `--sandbox read-only`. Automatically locates the calling harness's active context window file on disk so you can optionally pass a bounded, secret-redacted excerpt to Astra, distinguishes additive (divergent) vs. subtractive (contention-driven) discussion modes, and logs every exchange under `<project-root>/.chat/`.
+
+**When.** Say `ask astra`, `chat with astra`, `discuss with astra`, `brainstorm with astra`, or `debate with astra`. If the desired outcome (additive vs. subtractive) is ambiguous for a multi-round chat, the calling agent asks before invoking Codex.
+
 ## [ndx-steal-context-agy](skills/ndx-steal-context-agy)
 
 Read a local Antigravity CLI conversation from any harness with shell access and Python 3. Run `python3 skills/ndx-steal-context-agy/scripts/history.py list` and then replace `list` with `read ID`.
